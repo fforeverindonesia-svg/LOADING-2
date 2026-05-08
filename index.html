@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WESTLIFE QUEUE ROOM 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--gold:#ffcb73;
+--gold2:#ff8c00;
+--dark:#050505;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#000;
+overflow:hidden;
+height:100vh;
+color:#fff;
+position:relative;
+}
+
+/* BACKGROUND */
+.bg{
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.92)),
+url('queue-bg.jpg');
+background-size:cover;
+background-position:center;
+animation:bgZoom 20s ease-in-out infinite alternate;
+z-index:-5;
+}
+
+@keyframes bgZoom{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.08);
+}
+}
+
+/* DARK CINEMATIC */
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at center,
+transparent 35%,
+rgba(0,0,0,.75));
+pointer-events:none;
+z-index:999;
+}
+
+/* PARTICLES */
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+}
+
+.particles span{
+position:absolute;
+width:4px;
+height:4px;
+background:rgba(255,180,0,.9);
+border-radius:50%;
+animation:particles 15s linear infinite;
+}
+
+@keyframes particles{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh) scale(1.8);
+opacity:0;
+}
+}
+
+/* GLOW */
+.glow{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+opacity:.4;
+z-index:-1;
+}
+
+.glow.one{
+width:320px;
+height:320px;
+background:orange;
+top:-50px;
+left:-50px;
+}
+
+.glow.two{
+width:280px;
+height:280px;
+background:red;
+bottom:-50px;
+right:-50px;
+}
+
+/* MAIN */
+.main{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.queue-box{
+width:100%;
+max-width:900px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:40px;
+padding:60px 50px;
+text-align:center;
+position:relative;
+overflow:hidden;
+box-shadow:0 25px 90px rgba(0,0,0,.8);
+animation:fadeUp 1.3s ease;
+}
+
+.queue-box::before{
+content:'';
+position:absolute;
+width:200%;
+height:200%;
+background:linear-gradient(45deg,transparent,rgba(255,200,0,.1),transparent);
+top:-50%;
+left:-50%;
+animation:shine 8s linear infinite;
+}
+
+@keyframes shine{
+100%{
+transform:translateX(100%);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(80px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.logo{
+font-family:'Cinzel',serif;
+font-size:32px;
+font-weight:900;
+letter-spacing:4px;
+color:var(--gold);
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,180,0,.5);
+}
+
+.queue-title{
+font-family:'Cinzel',serif;
+font-size:58px;
+line-height:1.1;
+margin-bottom:25px;
+background:linear-gradient(to bottom,#fff,var(--gold));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 30px rgba(255,180,0,.4);
+}
+
+.queue-sub{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.9;
+color:#ddd;
+margin-bottom:40px;
+}
+
+/* QUEUE NUMBER */
+.queue-number{
+font-size:100px;
+font-weight:800;
+color:var(--gold);
+text-shadow:
+0 0 10px rgba(255,180,0,.8),
+0 0 30px rgba(255,180,0,.7),
+0 0 60px rgba(255,180,0,.6);
+animation:pulse 2s infinite;
+margin-bottom:10px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.queue-label{
+letter-spacing:6px;
+color:#ccc;
+font-size:15px;
+margin-bottom:40px;
+}
+
+/* PROGRESS */
+.progress-area{
+margin-bottom:40px;
+}
+
+.progress-top{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+font-size:14px;
+color:#ccc;
+}
+
+.progress{
+width:100%;
+height:20px;
+background:rgba(255,255,255,.08);
+border-radius:50px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+border-radius:50px;
+box-shadow:0 0 25px rgba(255,180,0,.7);
+transition:.3s;
+}
+
+/* STATUS */
+.status{
+font-size:18px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:35px;
+}
+
+.status span{
+color:var(--gold);
+font-weight:700;
+}
+
+/* TIMER */
+.timer{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.time-box{
+width:140px;
+height:140px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+border-radius:30px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:.4s;
+backdrop-filter:blur(10px);
+}
+
+.time-box:hover{
+transform:translateY(-10px) scale(1.05);
+border-color:var(--gold);
+}
+
+.time-box h3{
+font-size:42px;
+color:var(--gold);
+}
+
+.time-box span{
+margin-top:8px;
+font-size:13px;
+letter-spacing:3px;
+color:#ccc;
+}
+
+/* BUTTON */
+.enter-btn{
+margin-top:45px;
+padding:18px 55px;
+border:none;
+border-radius:60px;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+color:#000;
+transition:.4s;
+position:relative;
+overflow:hidden;
+box-shadow:0 15px 45px rgba(255,180,0,.4);
+}
+
+.enter-btn::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.4),
+transparent
+);
+transition:1s;
+}
+
+.enter-btn:hover::before{
+left:100%;
+}
+
+.enter-btn:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+margin-top:40px;
+font-size:13px;
+line-height:1.8;
+color:#888;
+}
+
+/* ACCESS POPUP */
+#popupAccess{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+z-index:99999;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.popup-box{
+width:100%;
+max-width:500px;
+background:#111;
+border-radius:35px;
+padding:50px 40px;
+text-align:center;
+border:1px solid rgba(255,255,255,.1);
+animation:fadePopup .7s ease;
+box-shadow:0 25px 80px rgba(0,0,0,.8);
+}
+
+@keyframes fadePopup{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.popup-box h1{
+font-family:'Cinzel',serif;
+font-size:45px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.popup-box p{
+line-height:1.9;
+color:#ddd;
+margin-bottom:30px;
+}
+
+.popup-btn{
+padding:16px 40px;
+border:none;
+border-radius:50px;
+font-weight:700;
+background:linear-gradient(to right,var(--gold),var(--gold2));
+cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+.queue-title{
+font-size:38px;
+}
+
+.queue-number{
+font-size:65px;
+}
+
+.queue-box{
+padding:40px 25px;
+}
+
+.time-box{
+width:110px;
+height:110px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="particles" id="particles"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="main">
+
+<div class="queue-box">
+
+<div class="logo">
+WESTLIFE 25
+</div>
+
+<h1 class="queue-title">
+THE ANNIVERSARY<br>
+WORLD TOUR
+</h1>
+
+<p class="queue-sub">
+You are now in the official waiting room for WESTLIFE WORLD TOUR 2027 Indonesia ticket sales.
+Please do not refresh or leave this page.
+</p>
+
+<div class="queue-number" id="queueNumber">
+#18274
+</div>
+
+<div class="queue-label">
+YOUR QUEUE NUMBER
+</div>
+
+<div class="progress-area">
+
+<div class="progress-top">
+<span>Queue Progress</span>
+<span id="progressText">0%</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="status">
+Estimated waiting time:
+<span id="waitTime">5 Minutes</span>
+</div>
+
+<div class="timer">
+
+<div class="time-box">
+<h3 id="minutes">05</h3>
+<span>MINUTES</span>
+</div>
+
+<div class="time-box">
+<h3 id="seconds">00</h3>
+<span>SECONDS</span>
+</div>
+
+</div>
+
+<button class="enter-btn">
+WAITING FOR ACCESS
+</button>
+
+<div class="footer">
+© 2027 WESTLIFE THE ANNIVERSARY WORLD TOUR<br>
+Official Queue System — Please keep this tab open
+</div>
+
+</div>
+
+</div>
+
+<!-- ACCESS POPUP -->
+<div id="popupAccess">
+
+<div class="popup-box">
+
+<h1>
+ACCESS GRANTED
+</h1>
+
+<p>
+You can now enter the official WESTLIFE ticket sales page.
+Please continue to proceed.
+</p>
+
+<button class="popup-btn">
+ENTER NOW
+</button>
+
+</div>
+
+</div>
+
+<!-- AUDIO -->
+<audio autoplay loop>
+<source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* PARTICLES */
+const particles = document.getElementById("particles");
+
+for(let i=0;i<180;i++){
+
+const span = document.createElement("span");
+
+span.style.left = Math.random()*100 + "vw";
+span.style.animationDuration = (Math.random()*10+5)+"s";
+span.style.animationDelay = Math.random()*5+"s";
+span.style.opacity = Math.random();
+
+particles.appendChild(span);
+
+}
+
+/* RANDOM QUEUE */
+document.getElementById("queueNumber").innerHTML =
+"#" + Math.floor(Math.random()*90000 + 10000);
+
+/* REAL WAIT = 5 MINUTES */
+/* DISPLAY FAST SO USER DOESN'T FEEL LONG WAIT */
+
+let realDuration = 300; /* 5 menit asli */
+let fakeDisplay = 60; /* tampilan cepat */
+
+let currentFake = fakeDisplay;
+
+let progress = 0;
+
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+/* VISUAL FAST TIMER */
+const fakeInterval = setInterval(()=>{
+
+if(currentFake <= 0){
+
+clearInterval(fakeInterval);
+
+document.getElementById("popupAccess").style.display = "flex";
+
+return;
+
+}
+
+currentFake--;
+
+let m = Math.floor(currentFake / 60);
+let s = currentFake % 60;
+
+minutesEl.innerHTML = String(m).padStart(2,'0');
+secondsEl.innerHTML = String(s).padStart(2,'0');
+
+progress = ((fakeDisplay-currentFake)/fakeDisplay)*100;
+
+progressBar.style.width = progress + "%";
+progressText.innerHTML = Math.floor(progress) + "%";
+
+},1000);
+
+/* MOUSE GLOW */
+window.addEventListener("mousemove",(e)=>{
+
+const x = e.clientX / window.innerWidth;
+const y = e.clientY / window.innerHeight;
+
+document.querySelector(".glow.one").style.transform =
+`translate(${x*40}px,${y*40}px)`;
+
+document.querySelector(".glow.two").style.transform =
+`translate(-${x*40}px,-${y*40}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
